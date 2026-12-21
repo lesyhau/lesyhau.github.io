@@ -96,11 +96,13 @@ WORDS = {
     "en": {"other": "vi", "other_name": "Tiếng Việt", "download": "Download for Windows", "notes": "Release notes",
            "privacy": "Privacy Policy", "terms": "Terms of Use", "problem": "Report a problem", "contact": "Contact",
            "apps": "Apps", "home_title": "Apps by Le Sy Hau", "home_lead": "Small Windows apps for making music, free during early access.",
-           "open": "See more"},
+           "open": "See more", "overview": "Overview", "support": "Support",
+           "made": "Trúc Ca and Trúc Tune are made by Le Sy Hau, an individual software developer in Vietnam."},
     "vi": {"other": "en", "other_name": "English", "download": "Tải cho Windows", "notes": "Ghi chú phát hành",
            "privacy": "Chính sách quyền riêng tư", "terms": "Điều khoản sử dụng", "problem": "Báo lỗi", "contact": "Liên hệ",
            "apps": "Ứng dụng", "home_title": "Ứng dụng của Le Sy Hau", "home_lead": "Ứng dụng Windows nhỏ để làm nhạc, miễn phí trong giai đoạn dùng sớm.",
-           "open": "Xem thêm"},
+           "open": "Xem thêm", "overview": "Giới thiệu", "support": "Hỗ trợ",
+           "made": "Trúc Ca và Trúc Tune do Le Sy Hau, nhà phát triển phần mềm cá nhân tại Việt Nam, thực hiện."},
 }
 
 
@@ -133,22 +135,26 @@ def frame(lang, title, body, here_en, here_vi, brand=None, download=None, descri
 <link rel="alternate" hreflang="{w['other']}" href="{other_href}"></head>
 <body><header class="bar"><div class="wrap">{mark}<nav><a href="{other_href}" hreflang="{w['other']}">{w['other_name']}</a>{action}</nav></div></header>
 <main class="wrap">{body}</main>
-<footer class="wrap"><div class="foot">{footer(lang, brand)}</div></footer></body></html>
+<footer class="wrap">{footer(lang, other_href)}</footer></body></html>
 """
 
 
-def footer(lang, brand):
+def footer(lang, here_other):
+    """Proxyma's footer, for these apps: the name at the left, a column of links for each app and one for support at the
+    right; under a line, who makes them at the left and the language at the right. The same on every page."""
     w = WORDS[lang]
-    links = []
-    if brand:
-        key, app = brand
-        if app["legal"]:
-            links += [f'<a href="{app_root(key, lang)}privacy/">{w["privacy"]}</a>', f'<a href="{app_root(key, lang)}terms/">{w["terms"]}</a>']
-        links.append(f'<a href="{app["issues"]}">{w["problem"]}</a>')
-        others = [(k, a) for k, a in APPS.items() if k != key]
-        links += [f'<a href="{app_root(k, lang)}">{a["name"]}</a>' for k, a in others]
-    links.append(f'<a href="mailto:{CONTACT}">{w["contact"]}</a>')
-    return f'<p>&copy; {YEAR} Le Sy Hau</p><nav>{"".join(links)}</nav>'
+    cols = []
+    for k, a in APPS.items():
+        links = [(app_root(k, lang), w["overview"]), (a["releases"], w["download"]), (a["releases"], w["notes"]), (a["issues"], w["problem"])]
+        if a["legal"]:
+            links += [(f"{app_root(k, lang)}privacy/", w["privacy"]), (f"{app_root(k, lang)}terms/", w["terms"])]
+        cols.append((a["name"], links))
+    cols.append((w["support"], [(f"mailto:{CONTACT}", CONTACT)]))
+    columns = "".join(f'<div><h2>{html.escape(t)}</h2><ul>{"".join(f"<li><a href={chr(34)}{h}{chr(34)}>{html.escape(x)}</a></li>" for h, x in links)}</ul></div>'
+                      for t, links in cols)
+    return (f'<div class="foot-top"><a class="brand" href="{root(lang)}">Le Sy Hau</a><div class="cols">{columns}</div></div>'
+            f'<div class="foot-bottom"><p>{w["made"]}<br>&copy; {YEAR} Le Sy Hau</p>'
+            f'<a href="{here_other}" hreflang="{w["other"]}">{w["other_name"]}</a></div>')
 
 
 def app_page(key, lang):
