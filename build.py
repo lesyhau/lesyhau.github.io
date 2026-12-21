@@ -96,11 +96,11 @@ WORDS = {
     "en": {"other": "vi", "other_name": "Tiếng Việt", "download": "Download for Windows", "notes": "Release notes",
            "privacy": "Privacy Policy", "terms": "Terms of Use", "problem": "Report a problem", "contact": "Contact",
            "apps": "Apps", "home_title": "Apps by Le Sy Hau", "home_lead": "Small Windows apps for making music, free during early access.",
-           "open": "See the app"},
+           "open": "See more"},
     "vi": {"other": "en", "other_name": "English", "download": "Tải cho Windows", "notes": "Ghi chú phát hành",
            "privacy": "Chính sách quyền riêng tư", "terms": "Điều khoản sử dụng", "problem": "Báo lỗi", "contact": "Liên hệ",
            "apps": "Ứng dụng", "home_title": "Ứng dụng của Le Sy Hau", "home_lead": "Ứng dụng Windows nhỏ để làm nhạc, miễn phí trong giai đoạn dùng sớm.",
-           "open": "Xem ứng dụng"},
+           "open": "Xem thêm"},
 }
 
 
@@ -148,7 +148,7 @@ def footer(lang, brand):
         others = [(k, a) for k, a in APPS.items() if k != key]
         links += [f'<a href="{app_root(k, lang)}">{a["name"]}</a>' for k, a in others]
     links.append(f'<a href="mailto:{CONTACT}">{w["contact"]}</a>')
-    return f'<nav>{"".join(links)}</nav><p>&copy; {YEAR} Le Sy Hau</p>'
+    return f'<p>&copy; {YEAR} Le Sy Hau</p><nav>{"".join(links)}</nav>'
 
 
 def app_page(key, lang):
@@ -169,13 +169,17 @@ def app_page(key, lang):
 
 
 def home_page(lang):
+    """Each app as its own column, no card around it (the maintainer, 2026-12-21): its big icon, title, subtitle and
+    description, then Download and See more - lined up across the columns whatever each description's length."""
     w = WORDS[lang]
-    cards = "".join(
-        f'<a class="card" href="{app_root(k, lang)}"><span class="head"><img src="/{k}/icon.png" alt="" width="40" height="40"><b>{a["name"]}</b></span>'
-        f'<span class="tag">{html.escape(a[lang]["title"][0] + " " + a[lang]["title"][1])}</span>'
-        f'<span class="what">{html.escape(a[lang]["lead"])}</span><span class="go">{w["open"]}</span></a>'
+    apps = "".join(
+        f'<article class="app"><img src="/{k}/icon.png" alt="" width="96" height="96"><h2>{a["name"]}</h2>'
+        f'<p class="sub">{html.escape(a[lang]["title"][0] + " " + a[lang]["title"][1])}</p>'
+        f'<p class="what">{html.escape(a[lang]["lead"])}</p>'
+        f'<p class="actions"><a class="button big" href="{a["releases"]}">{w["download"]}</a>'
+        f'<a class="button big second" href="{app_root(k, lang)}">{w["open"]}</a></p></article>'
         for k, a in APPS.items())
-    body = f'<section class="intro"><h1>{w["home_title"]}</h1><p class="lead">{w["home_lead"]}</p></section><section class="cards">{cards}</section>'
+    body = f'<section class="intro"><h1>{w["home_title"]}</h1><p class="lead">{w["home_lead"]}</p></section><section class="apps">{apps}</section>'
     return frame(lang, w["home_title"], body, "/", "/vi/", description=w["home_lead"])
 
 
