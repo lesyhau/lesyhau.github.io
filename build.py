@@ -14,7 +14,7 @@ import sys
 import markdown
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CONTACT = "electronic.dog@outlook.com"
+CONTACT = "le.sy.hau@outlook.com"
 YEAR = 2026
 
 # Lucide's outlines (ISC), drawn at 18 px in amber.
@@ -96,13 +96,11 @@ WORDS = {
     "en": {"other": "vi", "other_name": "Tiếng Việt", "download": "Download for Windows", "notes": "Release notes",
            "privacy": "Privacy Policy", "terms": "Terms of Use", "problem": "Report a problem", "contact": "Contact",
            "apps": "Apps", "home_title": "Trúc", "home_lead": "Windows apps for making music: karaoke videos from your songs, and your flute recorded well. Free during early access.",
-           "open": "See more", "overview": "Overview", "support": "Support",
-           "made": "Trúc apps are made by Le Sy Hau, an individual software developer in Vietnam."},
+           "open": "See more", "overview": "Overview", "support": "Support"},
     "vi": {"other": "en", "other_name": "English", "download": "Tải cho Windows", "notes": "Ghi chú phát hành",
            "privacy": "Chính sách quyền riêng tư", "terms": "Điều khoản sử dụng", "problem": "Báo lỗi", "contact": "Liên hệ",
            "apps": "Ứng dụng", "home_title": "Trúc", "home_lead": "Ứng dụng Windows để làm nhạc: video karaoke từ bài hát của bạn, và tiếng sáo được thu thật hay. Miễn phí trong giai đoạn dùng sớm.",
-           "open": "Xem thêm", "overview": "Giới thiệu", "support": "Hỗ trợ",
-           "made": "Các ứng dụng Trúc do Le Sy Hau, nhà phát triển phần mềm cá nhân tại Việt Nam, thực hiện."},
+           "open": "Xem thêm", "overview": "Giới thiệu", "support": "Hỗ trợ"},
 }
 
 
@@ -153,7 +151,7 @@ def footer(lang, here_other):
     columns = "".join(f'<div><h2>{html.escape(t)}</h2><ul>{"".join(f"<li><a href={chr(34)}{h}{chr(34)}>{html.escape(x)}</a></li>" for h, x in links)}</ul></div>'
                       for t, links in cols)
     return (f'<div class="foot-top"><a class="brand" href="{root(lang)}">Trúc</a><div class="cols">{columns}</div></div>'
-            f'<div class="foot-bottom"><p>{w["made"]}<br>&copy; {YEAR} Le Sy Hau</p>'
+            f'<div class="foot-bottom"><p>&copy; {YEAR} Le Sy Hau</p>'
             f'<a href="{here_other}" hreflang="{w["other"]}">{w["other_name"]}</a></div>')
 
 
