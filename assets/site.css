@@ -67,7 +67,7 @@ h1{font-size:clamp(34px,4.6vw,54px);line-height:1.08;font-weight:700;margin:0 0 
 .doc{max-width:760px;padding:56px 0 24px}.doc h1{font-size:36px}.doc h2{font-size:20px;margin:32px 0 8px}
 .doc p,.doc li{color:#e6e6e6}.doc ul{padding-left:20px}
 
-footer{flex:none;padding-top:56px;padding-bottom:32px}
+footer.wrap{flex:none;padding-top:56px;padding-bottom:40px}
 .foot{padding-top:20px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px}
 footer nav{display:flex;flex-wrap:wrap;gap:20px;justify-content:flex-end}footer p{margin:0;color:var(--quiet)}
 
